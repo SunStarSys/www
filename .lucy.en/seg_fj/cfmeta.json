@@ -1,0 +1,137 @@
+{
+  "files": {
+    "deletions-seg_fh.bv": {
+      "length": "4",
+      "offset": "0"
+    },
+    "documents.dat": {
+      "length": "76700",
+      "offset": "8"
+    },
+    "documents.ix": {
+      "length": "88",
+      "offset": "76712"
+    },
+    "highlight.dat": {
+      "length": "9",
+      "offset": "76800"
+    },
+    "highlight.ix": {
+      "length": "88",
+      "offset": "76816"
+    },
+    "lexicon-1.dat": {
+      "length": "39",
+      "offset": "76904"
+    },
+    "lexicon-1.ix": {
+      "length": "4",
+      "offset": "76944"
+    },
+    "lexicon-1.ixix": {
+      "length": "8",
+      "offset": "76952"
+    },
+    "lexicon-3.dat": {
+      "length": "147",
+      "offset": "76960"
+    },
+    "lexicon-3.ix": {
+      "length": "4",
+      "offset": "77112"
+    },
+    "lexicon-3.ixix": {
+      "length": "8",
+      "offset": "77120"
+    },
+    "lexicon-4.dat": {
+      "length": "163",
+      "offset": "77128"
+    },
+    "lexicon-4.ix": {
+      "length": "4",
+      "offset": "77296"
+    },
+    "lexicon-4.ixix": {
+      "length": "8",
+      "offset": "77304"
+    },
+    "lexicon-5.dat": {
+      "length": "19",
+      "offset": "77312"
+    },
+    "lexicon-5.ix": {
+      "length": "4",
+      "offset": "77336"
+    },
+    "lexicon-5.ixix": {
+      "length": "8",
+      "offset": "77344"
+    },
+    "lexicon-6.dat": {
+      "length": "16923",
+      "offset": "77352"
+    },
+    "lexicon-6.ix": {
+      "length": "210",
+      "offset": "94280"
+    },
+    "lexicon-6.ixix": {
+      "length": "152",
+      "offset": "94496"
+    },
+    "lexicon-8.dat": {
+      "length": "308",
+      "offset": "94648"
+    },
+    "lexicon-8.ix": {
+      "length": "4",
+      "offset": "94960"
+    },
+    "lexicon-8.ixix": {
+      "length": "8",
+      "offset": "94968"
+    },
+    "postings-1.dat": {
+      "length": "30",
+      "offset": "94976"
+    },
+    "postings-3.dat": {
+      "length": "69",
+      "offset": "95008"
+    },
+    "postings-4.dat": {
+      "length": "27",
+      "offset": "95080"
+    },
+    "postings-5.dat": {
+      "length": "18",
+      "offset": "95112"
+    },
+    "postings-6.dat": {
+      "length": "27017",
+      "offset": "95136"
+    },
+    "postings-8.dat": {
+      "length": "138",
+      "offset": "122160"
+    },
+    "postings.skip": {
+      "length": "0",
+      "offset": "122304"
+    },
+    "sort-4.dat": {
+      "length": "184",
+      "offset": "122304"
+    },
+    "sort-4.ix": {
+      "length": "88",
+      "offset": "122488"
+    },
+    "sort-4.ord": {
+      "length": "5",
+      "offset": "122576"
+    }
+  },
+  "format": "2"
+}

@@ -2,8 +2,8 @@
   "deletions": {
     "files": {
       "seg_fh": {
-        "count": "1",
-        "filename": "seg_fi/deletions-seg_fh.bv"
+        "count": "9",
+        "filename": "seg_fj/deletions-seg_fh.bv"
       }
     },
     "format": "1"
@@ -16,15 +16,17 @@
   },
   "lexicon": {
     "counts": {
-      "content": "229",
-      "keywords": "8",
-      "path": "1",
-      "status": "1",
-      "title": "1"
+      "acl": "3",
+      "content": "2431",
+      "keywords": "35",
+      "path": "9",
+      "status": "4",
+      "title": "16"
     },
     "format": "3",
     "index_counts": {
-      "content": "2",
+      "acl": "1",
+      "content": "19",
       "keywords": "1",
       "path": "1",
       "status": "1",
@@ -35,7 +37,7 @@
     "format": "1"
   },
   "segmeta": {
-    "count": "1",
+    "count": "9",
     "field_names": [
       "",
       "status",
@@ -48,16 +50,18 @@
       "keywords"
     ],
     "format": "1",
-    "name": "seg_fi"
+    "name": "seg_fj"
   },
   "sort": {
     "counts": {
-      "path": "1"
+      "path": "10"
     },
     "format": "3",
-    "null_ords": {},
+    "null_ords": {
+      "path": "9"
+    },
     "ord_widths": {
-      "path": "1"
+      "path": "4"
     }
   }
 }
