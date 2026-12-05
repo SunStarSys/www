@@ -4,137 +4,137 @@
       "length": "4",
       "offset": "0"
     },
-    "deletions-seg_fj.bv": {
+    "deletions-seg_fk.bv": {
       "length": "2",
       "offset": "8"
     },
     "documents.dat": {
-      "length": "76743",
+      "length": "76751",
       "offset": "16"
     },
     "documents.ix": {
       "length": "88",
-      "offset": "76760"
+      "offset": "76768"
     },
     "highlight.dat": {
       "length": "9",
-      "offset": "76848"
+      "offset": "76856"
     },
     "highlight.ix": {
       "length": "88",
-      "offset": "76864"
+      "offset": "76872"
     },
     "lexicon-1.dat": {
       "length": "39",
-      "offset": "76952"
+      "offset": "76960"
     },
     "lexicon-1.ix": {
       "length": "4",
-      "offset": "76992"
+      "offset": "77000"
     },
     "lexicon-1.ixix": {
       "length": "8",
-      "offset": "77000"
+      "offset": "77008"
     },
     "lexicon-3.dat": {
       "length": "147",
-      "offset": "77008"
+      "offset": "77016"
     },
     "lexicon-3.ix": {
       "length": "4",
-      "offset": "77160"
+      "offset": "77168"
     },
     "lexicon-3.ixix": {
       "length": "8",
-      "offset": "77168"
+      "offset": "77176"
     },
     "lexicon-4.dat": {
       "length": "163",
-      "offset": "77176"
+      "offset": "77184"
     },
     "lexicon-4.ix": {
       "length": "4",
-      "offset": "77344"
+      "offset": "77352"
     },
     "lexicon-4.ixix": {
       "length": "8",
-      "offset": "77352"
+      "offset": "77360"
     },
     "lexicon-5.dat": {
       "length": "19",
-      "offset": "77360"
+      "offset": "77368"
     },
     "lexicon-5.ix": {
       "length": "4",
-      "offset": "77384"
+      "offset": "77392"
     },
     "lexicon-5.ixix": {
       "length": "8",
-      "offset": "77392"
-    },
-    "lexicon-6.dat": {
-      "length": "16923",
       "offset": "77400"
     },
+    "lexicon-6.dat": {
+      "length": "16933",
+      "offset": "77408"
+    },
     "lexicon-6.ix": {
-      "length": "210",
-      "offset": "94328"
+      "length": "214",
+      "offset": "94344"
     },
     "lexicon-6.ixix": {
       "length": "152",
-      "offset": "94544"
+      "offset": "94560"
     },
     "lexicon-8.dat": {
       "length": "308",
-      "offset": "94696"
+      "offset": "94712"
     },
     "lexicon-8.ix": {
       "length": "4",
-      "offset": "95008"
+      "offset": "95024"
     },
     "lexicon-8.ixix": {
       "length": "8",
-      "offset": "95016"
+      "offset": "95032"
     },
     "postings-1.dat": {
       "length": "30",
-      "offset": "95024"
+      "offset": "95040"
     },
     "postings-3.dat": {
       "length": "69",
-      "offset": "95056"
+      "offset": "95072"
     },
     "postings-4.dat": {
       "length": "27",
-      "offset": "95128"
+      "offset": "95144"
     },
     "postings-5.dat": {
       "length": "18",
-      "offset": "95160"
+      "offset": "95176"
     },
     "postings-6.dat": {
-      "length": "27032",
-      "offset": "95184"
+      "length": "27037",
+      "offset": "95200"
     },
     "postings-8.dat": {
       "length": "138",
-      "offset": "122216"
+      "offset": "122240"
     },
     "postings.skip": {
       "length": "0",
-      "offset": "122360"
+      "offset": "122384"
     },
     "sort-4.dat": {
       "length": "184",
-      "offset": "122360"
+      "offset": "122384"
     },
     "sort-4.ix": {
       "length": "88",
-      "offset": "122544"
+      "offset": "122568"
     },
     "sort-4.ord": {
       "length": "5",
-      "offset": "122632"
+      "offset": "122656"
     }
   },
   "format": "2"
