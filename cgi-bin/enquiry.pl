@@ -56,13 +56,14 @@ sub negotiate_file :Sealed {
     # is an immediate directory entry of the parent request, which we can
     # avoid by doing a lookup of "/", which will resolve to
     # the docroot, not the base dir of the working copies.
-
+  my $rv;
   my Apache2::SubRequest $s = $r->lookup_uri("/");
   my Apache2::SubRequest $subr = $s->lookup_uri($file1);
-  return $subr->filename
+  $rv = $subr->filename, $subr = undef, $s = undef, return $rv
     if $subr->status == Apache2::Const::HTTP_OK or not $file2;
-  my Apache2::SubRequest $ssubr = $s->lookup_uri($file2);
-  return $ssubr->filename;
+  $subr = $s->lookup_uri($file2);
+  $rv = $subr->filename, $subr = undef, $s = undef;
+  return $rv;
 }
 
 sub get_client_lang :Sealed {
