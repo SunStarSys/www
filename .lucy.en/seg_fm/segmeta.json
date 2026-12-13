@@ -3,11 +3,7 @@
     "files": {
       "seg_fh": {
         "count": "9",
-        "filename": "seg_fl/deletions-seg_fh.bv"
-      },
-      "seg_fk": {
-        "count": "7",
-        "filename": "seg_fl/deletions-seg_fk.bv"
+        "filename": "seg_fm/deletions-seg_fh.bv"
       }
     },
     "format": "1"
@@ -54,7 +50,7 @@
       "keywords"
     ],
     "format": "1",
-    "name": "seg_fl"
+    "name": "seg_fm"
   },
   "sort": {
     "counts": {
