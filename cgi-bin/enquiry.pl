@@ -61,7 +61,7 @@ sub negotiate_file :Sealed {
   return $subr->filename
     if $subr->status == Apache2::Const::HTTP_OK or not $file2;
   my Apache2::SubRequest $ssubr = $s->lookup_uri($file2);
-  return $subr->filename;
+  return $ssubr->filename;
 }
 
 sub get_client_lang :Sealed {
