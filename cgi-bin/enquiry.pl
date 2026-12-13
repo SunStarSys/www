@@ -23,6 +23,7 @@ my Apache2::RequestRec $r = shift;
 my $DOMAIN                = q/sunstarsys.com/;
 our $date                 = gmtime;
 my APR::Table $hdr_in     = $r->headers_in;
+no warnings 'uninitialized';
 our ($host, $referer)     = map $hdr_in->get($_) =~ /^(\S+)$/, qw/Host Referer/;
 
 our $to                   = $r->dir_config->get("to") // q/sales@sunstarsys.com/;
