@@ -41,7 +41,7 @@ our %LANG = (
   ".zh-TW" => "zh_TW"
 );
 
-our $LANG_RE = eval "qr/" . join("|", map "\\$_", keys %LANG) . "/";
+our $LANG_RE //= eval "qr/" . join("|", map "\\$_", keys %LANG) . "/";
 warn $@ if $@;
 
 sub negotiate_file :Sealed {
