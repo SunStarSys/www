@@ -213,7 +213,9 @@ sub breadcrumbs {
     return join "&nbsp;<span class='sep'></span>&nbsp;", @rv, escape_html("\u$tail") || "Home";
 }
 
-sub negotiate_file  (AR $r, $file1, $file2) {
+sub negotiate_file :Sealed {
+  my Apache2::RequestRec $r = shift;
+  my ($file1, $file2) = @_;
     # The reason we take an intermediate subreq here is to
     # avoid any funky lookup optimizations which would trigger
     # the subrequest's uri to be filled in with a reasonable guess,
@@ -224,14 +226,18 @@ sub negotiate_file  (AR $r, $file1, $file2) {
     # is an immediate directory entry of the parent request, which we can
     # avoid by doing a lookup of "/", which will resolve to
     # the docroot, not the base dir of the working copies.
-
-  my AS $s = $r->lookup_uri("/");
-  my AS $subr = $s->lookup_uri($file1);
-  return $subr->filename
+  my $rv;
+  my Apache2::SubRequest $s = $r->lookup_uri("/");
+  my Apache2::SubRequest $subr = $s->lookup_uri($file1);
+  $rv = $subr->filename, $subr = undef, $s = undef, return $rv
     if $subr->status == Apache2::Const::HTTP_OK or not $file2;
+  $subr = undef;
   $subr = $s->lookup_uri($file2);
-  return $subr->filename;
+  $rv = $subr->filename, $subr = undef, $s = undef;
+  return $rv;
 }
+
+
 
 sub get_client_lang  (AR $r) {
   my APREQ $apreq;
