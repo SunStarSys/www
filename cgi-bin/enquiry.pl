@@ -62,6 +62,7 @@ sub negotiate_file :Sealed {
   my Apache2::SubRequest $subr = $s->lookup_uri($file1);
   $rv = $subr->filename, $subr = undef, $s = undef, return $rv
     if $subr->status == Apache2::Const::HTTP_OK or not $file2;
+  $subr = undef;
   $subr = $s->lookup_uri($file2);
   $rv = $subr->filename, $subr = undef, $s = undef;
   return $rv;
