@@ -917,7 +917,6 @@ $$args{r} = $r;
 $hash = "Digest::SHA1";
 $hash = $hash->new;
 $hash->add(join ":", $r->uri, $fa);
-warn FA => $fa;
 warn HEADER => $r->headers_in->get("If-None-Match");
 warn HASH => $hash->hexdigest;
 if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
