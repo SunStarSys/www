@@ -917,14 +917,15 @@ $$args{r} = $r;
 $hash = "Digest::SHA1";
 $hash = $hash->new;
 $hash->add(join ":", $r->uri, $fa);
-warn HEADER => $r->headers_in->get("If-None-Match");
-warn HASH => $hash->hexdigest;
-if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
+my APR::Table $t = $r->headers_in;
+
+if ($t->get("If-None-Match") eq $hash->hexdigest) {
   warn "DELTA CACHED!";
   $r->status(304);
   return Apache2::Const::OK;
 }
-$r->headers_out->add("ETag", $hash->hexdigest);
+$t = $r->headers_out;
+$t->add("ETag", $hash->hexdigest);
 
 my $rv = $template->render($args);
 die $rv if $rv =~ /^.* cycle detected/;
