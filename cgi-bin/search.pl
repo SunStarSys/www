@@ -905,6 +905,14 @@ if (client_wants_json $r) {
   eval{ $r->print($jxs->encode($args)) };
   return Apache2::Const::OK;
 }
+my ($fa) = freeze $args;
+$args->{$r} = $r;
+$hash->add(join ":", $r->uri, $fa);
+if ($r->headers_in->get("If-Modified-Since") eq $hash->hexdigest) {
+  $r->status(304);
+  return Apache2::Const::OK;
+}
+$r->headers_out->add("ETag", $hash->hexdigest);
 
 local @TEMPLATE_DIRS = map /(.*)/, "/x1/httpd/websites/$host/templates", "/x1/httpd/websites/www.sunstarsys.com/templates";
 local @ENV{qw/REPOS WEBSITE/} = ($repos, $host);
