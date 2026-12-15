@@ -922,7 +922,7 @@ if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
   $r->status(304);
   return Apache2::Const::OK;
 }
-$r->err_headers_out->("ETag", $hash->hexdigest);
+$r->err_headers_out->add("ETag", $hash->hexdigest);
 
 my $rv = $template->render($args);
 die $rv if $rv =~ /^.* cycle detected/;
