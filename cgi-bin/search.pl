@@ -912,6 +912,7 @@ $template = Template($template);
 
 my ($fa) = freeze $args;
 $fa .= (freeze $template)[0];
+utf8::encode $fa;
 $$args{r} = $r;
 $hash = "Digest::SHA1";
 $hash = $hash->new;
