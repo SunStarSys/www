@@ -921,7 +921,7 @@ $hash = $hash->hexdigest;
 my APR::Table $t = $r->headers_in;
 warn my $etag = $t->get("If-None-Match");
 warn "HASH=", $hash;
-if ($etag eq $hash->hexdigest) {
+if ($etag eq $hash) {
   warn "DELTA CACHED!";
   $r->status(304);
   return Apache2::Const::OK;
