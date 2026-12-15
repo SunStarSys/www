@@ -904,20 +904,26 @@ if (client_wants_json $r) {
   eval{ $r->print($jxs->encode($args)) };
   return Apache2::Const::OK;
 }
-my ($fa) = freeze $args;
-$$args{r} = $r;
-$hash->add(join ":", $r->uri, $fa);
-if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
-  $r->status(304);
-  return Apache2::Const::OK;
-}
-$r->headers_out->add("ETag", $hash->hexdigest);
-
 local @TEMPLATE_DIRS = map /(.*)/, "/x1/httpd/websites/$host/templates", "/x1/httpd/websites/www.sunstarsys.com/templates";
 local @ENV{qw/REPOS WEBSITE/} = ($repos, $host);
 $r->content_type("text/html; charset='utf-8'");
 my DTL $template = "search.html$lang";
 $template = Template($template);
+
+my ($fa) = freeze $args;
+$fa .= (freeze $template)[0];
+$$args{r} = $r;
+$hash = "Digest::SHA1";
+$hash = $hash->new;
+$hash->add(join ":", $r->uri, $fa);
+if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
+  warn "DELTA CACHED!";
+  $r->status(304);
+  return Apache2::Const::OK;
+}
+$r->headers_out->add("ETag", $hash->hexdigest);
+
+
 my $rv = $template->render($args);
 die $rv if $rv =~ /^.* cycle detected/;
 eval {$r->print($rv)};
