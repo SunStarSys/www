@@ -841,6 +841,7 @@ unless (@weblog) {
   $hash->add(join ":", $r->dir_config("CookieSecret"), map $$_[1], @matches);
   $hash->add(join ":", $r->dir_config("CookieSecret"), $hash->hexdigest);
 }
+
 my $args = {
   path        => $r->path_info . "index",
   title       => $title{$lang},
@@ -878,7 +879,6 @@ my $args = {
   meta        => "\$Author: $author \$ \$Date: $date \$",
   log         => $log,
   yaml        => $yaml,
-  r           => $r,
   revision    => $revision,
   repos       => $repos,
   recent      => \@recent,
@@ -897,7 +897,6 @@ if (my $origin = $r->headers_in->get("Origin")) {
 
 if (client_wants_json $r) {
   $r->content_type("application/json; charset='utf-8'");
-  delete $$args{r};
   my JSON $jxs;
   $jxs = $jxs->new;
   $jxs = $jxs->utf8;
@@ -906,9 +905,9 @@ if (client_wants_json $r) {
   return Apache2::Const::OK;
 }
 my ($fa) = freeze $args;
-$args->{$r} = $r;
+$$args{r} = $r;
 $hash->add(join ":", $r->uri, $fa);
-if ($r->headers_in->get("If-Modified-Since") eq $hash->hexdigest) {
+if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
   $r->status(304);
   return Apache2::Const::OK;
 }
