@@ -911,7 +911,7 @@ my DTL $template = "search.html$lang";
 $template = Template($template);
 
 my ($fa) = freeze $args;
-$fa = (freeze $template)[0];
+$fa .= (freeze $template)[0];
 utf8::encode $fa;
 $$args{r} = $r;
 $hash = "Digest::SHA1";
@@ -923,7 +923,6 @@ if ($r->headers_in->get("If-None-Match") eq $hash->hexdigest) {
   return Apache2::Const::OK;
 }
 $r->headers_out->add("ETag", $hash->hexdigest);
-
 
 my $rv = $template->render($args);
 die $rv if $rv =~ /^.* cycle detected/;
